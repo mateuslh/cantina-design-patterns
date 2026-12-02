@@ -36,6 +36,7 @@ public class PedidoBuilder {
     private String cliente;
     private TipoConsumo tipoConsumo = TipoConsumo.LOCAL;
     private String observacao = "";
+    private Integer mesa;
     private final List<ItemPedido> itens = new ArrayList<>();
 
     private Cupom cupom;
