@@ -104,7 +104,7 @@ public class PedidoBuilder {
 
         Pedido pedido = new Pedido(numero, cliente.trim(), tipoConsumo, observacao, itens);
         if (mesa != null) {
-            pedido.definirMesa(mesa);
+            pedido.setMesa(mesa);
         }
         if (cupom != null) {
             pedido.aplicarCupom(cupom);
