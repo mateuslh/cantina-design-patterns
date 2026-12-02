@@ -66,6 +66,11 @@ public class PedidoBuilder {
         this.observacao = observacao == null ? "" : observacao.trim();
         return this;
     }
+    
+    public PedidoBuilder mesa(int mesa) {
+        this.mesa = mesa;
+        return this;
+    }
 
     public PedidoBuilder adicionarItem(Produto produto, int quantidade) {
         this.itens.add(new ItemPedido(produto, quantidade));
@@ -88,7 +93,19 @@ public class PedidoBuilder {
         if (itens.isEmpty()) {
             throw new IllegalStateException("O pedido precisa de pelo menos um item.");
         }
+
+        if (mesa != null && mesa <= 0) {
+            throw new IllegalStateException("A mesa precisa ser um número válido.");
+        }
+            
+        if (mesa != null && tipoConsumo == TipoConsumo.VIAGEM) {
+            throw new IllegalStateException("Pedido para viagem não pode ter mesa.");
+        }
+
         Pedido pedido = new Pedido(numero, cliente.trim(), tipoConsumo, observacao, itens);
+        if (mesa != null) {
+            pedido.definirMesa(mesa);
+        }
         if (cupom != null) {
             pedido.aplicarCupom(cupom);
         }
