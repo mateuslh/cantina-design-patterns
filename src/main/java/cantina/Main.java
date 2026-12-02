@@ -7,6 +7,7 @@ import cantina.command.Atendente;
 import cantina.command.Comando;
 import cantina.command.FinalizarPedidoCommand;
 import cantina.command.RemoverItemCommand;
+import cantina.command.DefinirMesaCommand;
 import cantina.model.Cardapio;
 import cantina.model.Cupom;
 import cantina.model.ItemPedido;
@@ -219,6 +220,7 @@ public class Main {
             System.out.println("6 - Finalizar pedido");
             System.out.println("7 - Aplicar cupom de desconto");
             System.out.println("8 - Refazer ação desfeita");
+            System.out.println("9 - Definir mesa"); 
             System.out.println("0 - Voltar");
             int opcao = lerInteiro("Opção: ");
             try {
@@ -248,6 +250,7 @@ public class Main {
                         Comando refeito = atendente.refazerUltimo();
                         System.out.println("Refeito: " + refeito.descricao());
                     }
+                    case 9 -> executar(atendente, new DefinirMesaCommand(pedido, lerInteiro("Número da mesa: ")));
                     case 0 -> {
                         return;
                     }

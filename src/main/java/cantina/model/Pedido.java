@@ -27,6 +27,7 @@ public class Pedido {
     private final List<ItemPedido> itens = new ArrayList<>();
     private Status status = Status.ABERTO;
     private Cupom cupom;
+    private Integer mesa; 
 
     public Pedido(int numero, String cliente, TipoConsumo tipoConsumo,
                   String observacao, List<ItemPedido> itens) {
@@ -154,6 +155,14 @@ public class Pedido {
 
     public List<ItemPedido> getItens() {
         return Collections.unmodifiableList(itens);
+    }
+
+    public Integer getMesa() {  
+        return mesa;
+    }
+
+    public void setMesa(Integer mesa) {
+        this.mesa = mesa;
     }
 
     public String resumo() {
